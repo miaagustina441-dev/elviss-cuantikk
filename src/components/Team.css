@@ -1,0 +1,169 @@
+/* === Team.css === */
+.team {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: url('/assets/images/Start.png') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  padding: 0 20px;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Tombol Kembali */
+.team .btn.ghost {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 0 8px #ffffff;
+  z-index: 2;
+}
+
+.team .btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  text-shadow: 0 0 12px #ffffff;
+}
+
+/* Judul */
+.title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 20px 0 12px;
+  color: #ffffff;
+  text-shadow: 
+    0 0 12px #5af0ff,
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 80%;
+}
+
+/* Daftar Anggota */
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 500px;
+  margin-top: 20px;
+}
+
+.member-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(30, 60, 140, 0.65);
+  border: 2px solid #D4AF37;
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.member-item:hover {
+  transform: translateY(-2px);
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #FFD700;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.member-info {
+  flex: 1;
+}
+
+.member-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  display: block;
+}
+
+.member-role {
+  font-size: 1rem;
+  color: #d0f0ff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  display: block;
+  margin: 4px 0 8px;
+}
+
+.member-bio {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #e0f7ff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+/* Responsif HP */
+@media (max-width: 480px) {
+  .team .btn.ghost {
+    top: 15px;
+    left: 15px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+    margin: 15px 0 10px;
+  }
+
+  .members-list {
+    gap: 12px;
+  }
+
+  .member-item {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .member-name {
+    font-size: 1rem;
+  }
+
+  .member-role {
+    font-size: 0.95rem;
+  }
+
+  .member-bio {
+    font-size: 0.9rem;
+  }
+}

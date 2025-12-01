@@ -1,0 +1,94 @@
+/* Ukuran layar penuh */
+.splash {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Background */
+.splash-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/images/Start.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* Efek bintang */
+.stars {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/images/stars.png') repeat;
+  background-size: 80px;
+  animation: moveStars 60s linear infinite;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* Kartu tengah — berisi judul, tagline, dan tombol */
+.splash-card {
+  z-index: 2;
+  text-align: center;
+  padding: 40px 70px;
+  border-radius: 24px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Judul */
+.brand {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 
+    0 0 10px #5af0ff,
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  margin: 0;
+}
+
+/* Tagline */
+.tag {
+  margin: 15px 0 25px;
+  font-size: 1.3rem;
+  color: #e0f7ff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Tombol — DI TENGAH, TANPA position: absolute */
+.start {
+  background: rgba(0, 191, 255, 0.85);
+  border: 2px solid #D4AF37;
+  color: white;
+  padding: 12px 36px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 12px rgba(0, 191, 255, 0.5);
+}
+
+.start:hover {
+  background: rgba(0, 191, 255, 1);
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(0, 191, 255, 0.8);
+  border-color: #FFD700;
+}

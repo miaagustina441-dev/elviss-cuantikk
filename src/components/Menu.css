@@ -1,0 +1,242 @@
+/* === Menu.css — TEMA RUANG ANGKASA DENGAN ANIMASI LENGKAP === */
+
+.menu {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: url('/assets/images/Start.png') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  padding: 0 15px;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Efek Bintang Animasi */
+.stars {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/images/stars.png') repeat; 
+  background-size: 80px;
+  animation: moveStars 60s linear infinite;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* Konten utama */
+.menu-content {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 500px;
+  padding: 0 10px;
+}
+
+/* Tombol Utama */
+.btn.primary {
+  width: 100%;
+  padding: 12px 24px;
+  background: #1E40AF; /* Biru tua solid */
+  border: 4px solid #D4AF37; /* Border emas */
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn.primary:hover {
+  transform: scale(1.03);
+}
+
+/* Tombol Sekunder */
+.btn.secondary {
+  width: 100%;
+  padding: 10px 20px;
+  background: #1E40AF;
+  border: 3px solid #D4AF37;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn.secondary:hover {
+  transform: scale(1.03);
+}
+
+/* Container Tombol Kecil */
+.bottom-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+@media (min-width: 640px) {
+  .bottom-buttons {
+    flex-direction: row;
+    gap: 16px;
+  }
+}
+
+/* Tombol Play Bulat */
+.btn.play {
+  width: 80px;
+  height: 80px;
+  background: #3B82F6; /* Biru muda */
+  border: 4px solid #1E40AF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.2s ease;
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.15),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn.play:hover {
+  transform: scale(1.05);
+}
+
+/* ===== ELEMEN RUANG ANGKASA ANIMASI ===== */
+
+/* Roket Terbang */
+.space-element.rocket {
+  position: absolute;
+  top: 10%;
+  left: -100px;
+  width: 50px;
+  height: 50px;
+  background: url('/assets/icons/rocket.png') no-repeat center center;
+  background-size: contain;
+  animation: flyRocket 15s linear infinite;
+  z-index: 3;
+}
+
+@keyframes flyRocket {
+  to {
+    left: 100vw;
+  }
+}
+
+/* Planet Kecil Melayang */
+.space-element.planet-small {
+  position: absolute;
+  top: 70%;
+  right: 10%;
+  width: 30px;
+  height: 30px;
+  background: url('/assets/icons/planet-small.png') no-repeat center center;
+  background-size: contain;
+  animation: floatPlanet 8s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes floatPlanet {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* Bintang Berkelap-kelip */
+.space-element.star-glow {
+  position: absolute;
+  top: 30%;
+  left: 5%;
+  width: 20px;
+  height: 20px;
+  background: url('/assets/icons/star-glow.png') no-repeat center center;
+  background-size: contain;
+  animation: pulseStar 3s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes pulseStar {
+  0% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.5; transform: scale(1); }
+}
+
+/* Orbit Kuning */
+.space-element.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  border: 2px dashed #FFD700;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: rotateOrbit 20s linear infinite;
+  z-index: 2;
+}
+
+@keyframes rotateOrbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Responsif HP */
+@media (max-width: 480px) {
+  .btn.primary {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+
+  .btn.secondary {
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+
+  .btn.play {
+    width: 60px;
+    height: 60px;
+  }
+
+  .space-element.rocket {
+    width: 30px;
+    height: 30px;
+  }
+
+  .space-element.planet-small {
+    width: 20px;
+    height: 20px;
+  }
+
+  .space-element.star-glow {
+    width: 15px;
+    height: 15px;
+  }
+
+  .space-element.orbit {
+    width: 150px;
+    height: 150px;
+  }
+}

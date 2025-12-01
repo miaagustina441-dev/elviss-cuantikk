@@ -1,0 +1,265 @@
+:root {
+  --bg: #071228;
+  --card: #0f2b45;
+  --accent: #5ad3ff;
+  --muted: #9fbccf;
+  --glass: rgba(255,255,255,0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+}
+
+.app-root {
+  min-height: 100%;
+  color: white;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.space-bg {
+  background: radial-gradient(ellipse at bottom right, #071228 0%, #041022 60%);
+}
+
+.splash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 78vh;
+  position: relative;
+}
+
+.splash-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+.brand {
+  font-size: 40px;
+  margin: 0;
+  color: var(--accent);
+}
+
+.tag {
+  color: var(--muted);
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.6;
+}
+
+.menu {
+  max-width: 980px;
+  margin: 16px auto;
+}
+
+.menu-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--accent);
+  color: #042231;
+  cursor: pointer;
+  margin: 6px 6px 0 0;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--muted);
+}
+
+.btn.primary {
+  font-weight: 700;
+  padding: 12px 20px;
+}
+
+.link {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: auto;
+  padding: 12px;
+  color: var(--muted);
+}
+
+.lesson .problem-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.problem .q {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.answer {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: var(--glass);
+  color: white;
+}
+
+.result.ok {
+  color: #8bf5a0;
+}
+
+.result.bad {
+  color: #ffb3b3;
+}
+
+.bank {
+  line-height: 1.8;
+}
+
+.team-list {
+  line-height: 1.6;
+}
+
+@media (max-width:600px){
+  .brand{font-size:28px;padding:0 12px}
+  .splash-card{padding:18px}
+}
+
+.end-screen {
+  text-align: center;
+  padding: 3rem;
+  color: #fff;
+}
+
+.end-screen h2 {
+  color: #38bdf8;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  text-shadow: 0 0 10px #0ea5e9;
+}
+
+.end-screen button {
+  background: #0ea5e9;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.end-screen button:hover {
+  background: #0284c7;
+}
+.launch-screen {
+  text-align: center;
+  padding: 4rem;
+  color: #fff;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.rocket {
+  font-size: 4rem;
+  animation: flyUp 2s ease-in forwards;
+  margin-bottom: 1rem;
+}
+
+@keyframes flyUp {
+  0% { transform: translateY(100px) scale(1); opacity: 1; }
+  100% { transform: translateY(-300px) scale(1.3); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 🌌 Background utama seluruh halaman */
+.space-bg {
+  position: fixed;
+  inset: 0;
+  background-image: url('/assets/images/Start.png'); /* ← ini file kamu */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* ✨ Efek bintang berkedip */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.5;
+  animation: twinkle 4s infinite ease-in-out alternate;
+  z-index: 1;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; transform: scale(1); }
+  to { opacity: 0.7; transform: scale(1.02); }
+}
+/* Pastikan konten di atas background */
+.app-root, 
+.menu, 
+.menu-header, 
+.menu-grid, 
+.card, 
+footer {
+  position: relative;
+  z-index: 5;
+}
+
+

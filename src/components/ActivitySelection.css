@@ -1,0 +1,288 @@
+/* === ActivitySelection.css — TEMA RUANG ANGKASA DENGAN IKON TANPA BINGKAI, TANPA LINGKARAN === */
+
+.activity-selection {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background: url('/assets/images/Start.png') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  padding: 0 15px;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Efek Bintang Animasi */
+.stars {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/images/stars.png') repeat; 
+  background-size: 80px;
+  animation: moveStars 60s linear infinite;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* Tombol Kembali — pojok kiri atas */
+.activity-selection .btn.ghost {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-shadow: 0 0 8px #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  z-index: 2;
+}
+
+.activity-selection .btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+  text-shadow: 0 0 12px #ffffff;
+}
+
+/* Judul */
+.title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 20px 0 12px;
+  color: #ffffff;
+  text-shadow: 
+    0 0 12px #5af0ff,
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 80%;
+}
+
+/* Daftar Aktivitas */
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 500px;
+  margin-top: 20px;
+}
+
+/* Kartu Aktivitas */
+.activity-card {
+  background: #1E40AF;
+  border: 2px solid #D4AF37;
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.activity-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Teks Aktivitas */
+.activity-text {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+
+.activity-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-subtitle {
+  font-size: 0.95rem;
+  color: #d0f0ff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  display: block;
+  margin-top: 4px;
+}
+
+/* Ikon Karakter — TANPA BINGKAI */
+.activity-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  flex-shrink: 0;
+  /* HAPUS border, BorderRadius, dan background */
+}
+
+/* Tombol Kembali ke Menu */
+.btn.primary {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1E40AF;
+  border: 2px solid #D4AF37;
+  color: white;
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.btn.primary:hover {
+  background: #16A34A;
+  border-color: #FFD700;
+  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 0 16px rgba(0, 191, 255, 0.7);
+}
+
+/* ===== ELEMEN RUANG ANGKASA ANIMASI ===== */
+
+/* Roket Terbang */
+.space-element.rocket {
+  position: absolute;
+  top: 10%;
+  left: -100px;
+  width: 50px;
+  height: 50px;
+  background: url('/assets/icons/rocket.png') no-repeat center center;
+  background-size: contain;
+  animation: flyRocket 15s linear infinite;
+  z-index: 3;
+}
+
+@keyframes flyRocket {
+  to {
+    left: 100vw;
+  }
+}
+
+/* Planet Kecil Melayang */
+.space-element.planet-small {
+  position: absolute;
+  top: 70%;
+  right: 10%;
+  width: 30px;
+  height: 30px;
+  background: url('/assets/icons/planet-small.png') no-repeat center center;
+  background-size: contain;
+  animation: floatPlanet 8s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes floatPlanet {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* Bintang Berkelap-kelip */
+.space-element.star-glow {
+  position: absolute;
+  top: 30%;
+  left: 5%;
+  width: 20px;
+  height: 20px;
+  background: url('/assets/icons/star-glow.png') no-repeat center center;
+  background-size: contain;
+  animation: pulseStar 3s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes pulseStar {
+  0% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.5; transform: scale(1); }
+}
+
+/* Responsif HP */
+@media (max-width: 480px) {
+  .activity-selection .btn.ghost {
+    top: 15px;
+    left: 15px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+    margin: 15px 0 10px;
+  }
+
+  .activities-list {
+    gap: 12px;
+  }
+
+  .activity-card {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .activity-title {
+    font-size: 1rem;
+  }
+
+  .activity-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .activity-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .btn.primary {
+    bottom: 15px;
+    padding: 10px 24px;
+    font-size: 1rem;
+  }
+
+  /* Ubah ukuran elemen animasi di HP */
+  .space-element.rocket {
+    width: 30px;
+    height: 30px;
+    top: 15%;
+  }
+
+  .space-element.planet-small {
+    width: 20px;
+    height: 20px;
+    right: 5%;
+  }
+
+  .space-element.star-glow {
+    width: 15px;
+    height: 15px;
+    left: 10%;
+  }
+}

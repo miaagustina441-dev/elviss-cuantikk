@@ -1,0 +1,166 @@
+/* =============================
+   PERTAHANKAN LATAR BELAKANG ANGKASA — JANGAN HAPUS!
+   ============================= */
+
+body,
+html,
+main,
+section,
+div[class*="bg-"],
+div[class*="bg-blue"],
+div[class*="bg-purple"] {
+  background: transparent !important;
+}
+
+/* =============================
+   KOTAK KONTEN UTAMA — BUAT JADI SOLID PUTIH + SHADOW KUAT
+   ============================= */
+
+div[class*="rounded-xl"],
+div[class*="rounded-lg"],
+div[class*="p-6"],
+div[class*="py-6"],
+div[class*="px-6"],
+div[class*="shadow"],
+div[class*="bg-blue"] {
+  background: #ffffff !important; /* PUTIH SOLID — paling jelas */
+  border: 3px solid #FFD700 !important; /* border kuning tebal */
+  border-radius: 18px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important; /* shadow kuat */
+  color: #000000 !important; /* teks hitam pekat */
+  padding: 32px !important;
+  backdrop-filter: none !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* =============================
+   JUDUL HALAMAN — PERKALIAN & PEMBAGIAN BILANGAN DESIMAL
+   ============================= */
+
+h1,
+h2,
+h3 {
+  color: #ffffff !important;
+  text-shadow: 0 0 6px rgba(0,0,0,0.7) !important;
+  font-weight: bold !important;
+  letter-spacing: 0.5px !important;
+  font-size: 28px !important;
+  margin-bottom: 20px !important;
+  text-align: center !important;
+}
+
+/* =============================
+   SUBJUDUL MATERI — KONSEP PEMBAGIAN DESIMAL
+   ============================= */
+
+div[class*="rounded-xl"] h2,
+div[class*="rounded-xl"] h3 {
+  color: #FFD700 !important; /* kuning cerah */
+  font-weight: bold !important;
+  font-size: 22px !important;
+  margin-top: 24px !important;
+  margin-bottom: 16px !important;
+  text-shadow: 0 0 4px rgba(0,0,0,0.5) !important;
+}
+
+/* =============================
+   TEKS PARAGRAF & CONTOH SOAL — LEBIH JELAS
+   ============================= */
+
+div[class*="rounded-xl"] p,
+div[class*="rounded-xl"] span,
+div[class*="rounded-xl"] div {
+  color: #000000 !important;
+  line-height: 1.7 !important;
+  font-size: 16px !important;
+  margin-bottom: 16px !important;
+}
+
+/* Contoh soal — buat lebih menonjol */
+div[class*="rounded-xl"] .contoh,
+div[class*="rounded-xl"] code,
+div[class*="rounded-xl"] pre {
+  color: #000000 !important;
+  font-family: 'Courier New', monospace !important;
+  background: #f5f5f5 !important;
+  padding: 12px !important;
+  border: 2px solid #ddd !important;
+  border-radius: 10px !important;
+  margin: 16px 0 !important;
+  font-weight: bold !important;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+/* =============================
+   TOMBOL "SEBELUMNYA" & "MULAI SOAL" — LEBIH BESAR & JELAS
+   ============================= */
+
+button[class*="bg-white"],
+a[class*="bg-white"],
+div[class*="bg-white"] button,
+div[class*="bg-white"] a {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 3px solid #FFD700 !important;
+  border-radius: 12px !important;
+  padding: 12px 24px !important;
+  font-weight: bold !important;
+  font-size: 18px !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2) !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  margin: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+button[class*="bg-yellow"],
+a[class*="bg-yellow"],
+div[class*="bg-yellow"] button,
+div[class*="bg-yellow"] a {
+  background: #FFD700 !important;
+  color: #000000 !important;
+  border: 3px solid #FFD700 !important;
+  border-radius: 12px !important;
+  padding: 12px 24px !important;
+  font-weight: bold !important;
+  font-size: 18px !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2) !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  margin: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Hover tombol — efek interaktif */
+button:hover,
+a:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3) !important;
+}
+
+/* =============================
+   MATIKAN SEMUA GLASS EFFECT & TRANSPARANSI
+   ============================= */
+
+* {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* =============================
+   TAMBAHAN: BAYANGAN UNTUK SELURUH KOTAK — BIAR LEBIH MENONJOL
+   ============================= */
+
+div[class*="rounded-xl"]:before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid #FFD700;
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: -1;
+}

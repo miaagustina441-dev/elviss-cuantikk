@@ -1,0 +1,144 @@
+/* =============================
+   PERTAHANKAN LATAR BELAKANG ANGKASA — JANGAN HAPUS!
+   ============================= */
+
+body,
+html,
+main,
+section,
+div[class*="bg-"],
+div[class*="bg-blue"],
+div[class*="bg-purple"] {
+  background: transparent !important;
+}
+
+/* =============================
+   KOTAK SOAL (#1, #2, #3, dst) — BUAT JADI SOLID PUTIH + BORDER KUNING TEKUK
+   ============================= */
+
+div[class*="rounded-lg"],
+div[class*="p-4"],
+div[class*="py-4"],
+div[class*="px-4"],
+div[class*="shadow"],
+div[class*="border-blue"] {
+  background: #ffffff !important; /* PUTIH SOLID — paling jelas */
+  border: 3px solid #FFD700 !important; /* border kuning tebal */
+  border-radius: 16px !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2) !important; /* shadow kuat */
+  color: #000000 !important; /* teks hitam pekat */
+  padding: 20px !important;
+  backdrop-filter: none !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* =============================
+   JUDUL HALAMAN — PERKALIAN & PEMBAGIAN BILANGAN DESIMAL
+   ============================= */
+
+h1,
+h2,
+h3 {
+  color: #ffffff !important;
+  text-shadow: 0 0 6px rgba(0,0,0,0.7) !important;
+  font-weight: bold !important;
+  letter-spacing: 0.5px !important;
+  font-size: 28px !important;
+  margin-bottom: 16px !important;
+  text-align: center !important;
+}
+
+/* Subjudul "Latihan Soal - Perkalian & Pembagian Bilangan Desimal" */
+div[class*="rounded-xl"] h2,
+div[class*="rounded-xl"] h3,
+span[class*="text-yellow"] {
+  color: #FFD700 !important;
+  font-weight: bold !important;
+  font-size: 20px !important;
+  margin-top: 12px !important;
+  margin-bottom: 20px !important;
+  text-shadow: 0 0 4px rgba(0,0,0,0.5) !important;
+}
+
+/* =============================
+   TEKS SOAL — LEBIH JELAS & BESAR
+   ============================= */
+
+div[class*="rounded-lg"] .soal-text,
+div[class*="rounded-lg"] p,
+div[class*="rounded-lg"] span {
+  color: #000000 !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  line-height: 1.6 !important;
+  margin-bottom: 12px !important;
+}
+
+/* =============================
+   INPUT JAWABAN — BUAT JADI PUTIH SOLID + BORDER KUNING
+   ============================= */
+
+input[type="text"],
+input.answer-input,
+div[class*="rounded-lg"] input {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #FFD700 !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1) !important;
+  width: 100% !important;
+  outline: none !important;
+}
+
+/* Hover input */
+input[type="text"]:focus,
+input.answer-input:focus {
+  border-color: #FFA500 !important;
+  box-shadow: 0 0 8px rgba(255,215,0,0.5) !important;
+}
+
+/* =============================
+   POIN (+1) DI KANAN ATAS — BUAT LEBIH JELAS
+   ============================= */
+
+div[class*="rounded-lg"] span[class*="text-"],
+div[class*="rounded-lg"] .score-badge {
+  color: #FFD700 !important;
+  font-weight: bold !important;
+  font-size: 16px !important;
+  background: #000000 !important;
+  padding: 4px 8px !important;
+  border-radius: 12px !important;
+  border: 1px solid #FFD700 !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+}
+
+/* =============================
+   MATIKAN SEMUA GLASS EFFECT & TRANSPARANSI
+   ============================= */
+
+* {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* =============================
+   TAMBAHAN: BAYANGAN UNTUK SELURUH KOTAK — BIAR LEBIH MENONJOL
+   ============================= */
+
+div[class*="rounded-lg"]:before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid #FFD700;
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: -1;
+}
