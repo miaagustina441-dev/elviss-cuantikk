@@ -1,9 +1,11 @@
+// src/components/SoalBilanganDesimal.jsx
 import React, { useState, useEffect } from 'react';
 
 const SoalBilanganDesimal = ({ onBack }) => {
     const [answers, setAnswers] = useState({});
     const [showResults, setShowResults] = useState(false);
     const [currentCategory, setCurrentCategory] = useState(0);
+    const [animationStates, setAnimationStates] = useState({}); // <-- ANIMASI
 
     // BANK SOAL LENGKAP BILANGAN DESIMAL
     const soalKategori = [
@@ -324,6 +326,7 @@ const SoalBilanganDesimal = ({ onBack }) => {
     useEffect(() => {
         setAnswers({});
         setShowResults(false);
+        setAnimationStates({});
     }, [currentCategory]);
 
     const handleAnswerChange = (id, value) => {
@@ -335,11 +338,25 @@ const SoalBilanganDesimal = ({ onBack }) => {
 
     const checkAnswers = () => {
         setShowResults(true);
+        // Set animasi untuk semua soal yang dijawab
+        const newAnimations = {};
+        currentProblems.forEach(problem => {
+            if (answers[problem.id]?.trim()) {
+                newAnimations[problem.id] = answers[problem.id].trim() === problem.answer ? 'correct' : 'incorrect';
+            }
+        });
+        setAnimationStates(newAnimations);
+
+        // Reset animasi setelah 1.5 detik
+        setTimeout(() => {
+            setAnimationStates({});
+        }, 1500);
     };
 
     const resetAnswers = () => {
         setAnswers({});
         setShowResults(false);
+        setAnimationStates({});
     };
 
     const nextCategory = () => {
@@ -374,8 +391,16 @@ const SoalBilanganDesimal = ({ onBack }) => {
         answers[problem.id]?.trim() && answers[problem.id]?.trim() !== ''
     );
 
+    // Progress: X/6 → berdasarkan kategori yang sudah dikerjakan
+    const completedCategories = soalKategori.slice(0, currentCategory).filter(cat => {
+        const catProblems = cat.problems;
+        return catProblems.every(p => answers[p.id]?.trim());
+    }).length;
+
+    const progressText = `${completedCategories + (showResults ? 1 : 0)}/${soalKategori.length}`;
+
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-900 to-purple-900 text-white p-4">
+        <div className="min-h-screen bg-gradient-to-br from--900 to--900 text-white p-4">
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
                 <header className="text-center mb-8">
@@ -388,8 +413,8 @@ const SoalBilanganDesimal = ({ onBack }) => {
                     <h1 className="text-4xl font-bold text-yellow-400 mb-2">
                         BANK SOAL BILANGAN DESIMAL
                     </h1>
-                    <p className="text-lg text-blue-200">
-                        Total {allProblems.length} Soal - {soalKategori.length} Kategori
+                    <p className="text-lg text-white-400">
+                        Total 150 Soal - 6 Kategori
                     </p>
                 </header>
 
@@ -419,7 +444,7 @@ const SoalBilanganDesimal = ({ onBack }) => {
                         {soalKategori[currentCategory].subtitle}
                     </p>
                     <p className="text-green-300 font-semibold">
-                        {currentProblems.length} Soal • Progress: {currentCategory + 1}/{soalKategori.length}
+                        {currentProblems.length} Soal • Progress: {progressText}
                     </p>
                 </div>
 
@@ -443,7 +468,13 @@ const SoalBilanganDesimal = ({ onBack }) => {
                             <div className="space-y-3">
                                 <input
                                     type="text"
-                                    className="w-full p-3 rounded-xl bg-blue-800 border-2 border-blue-600 text-white placeholder-blue-300 focus:outline-none focus:border-yellow-400"
+                                    className={`w-full p-3 rounded-xl bg-blue-800 border-2 ${
+                                        showResults && animationStates[problem.id] === 'correct' 
+                                            ? 'answer-correct' 
+                                            : showResults && animationStates[problem.id] === 'incorrect' 
+                                                ? 'answer-incorrect' 
+                                                : 'border-blue-600'
+                                    } text-white placeholder-blue-300 focus:outline-none focus:border-yellow-400`}
                                     placeholder="Ketik jawaban..."
                                     value={answers[problem.id] || ''}
                                     onChange={(e) => handleAnswerChange(problem.id, e.target.value)}
@@ -453,8 +484,8 @@ const SoalBilanganDesimal = ({ onBack }) => {
                                 {showResults && (
                                     <div className={`p-3 rounded-xl ${
                                         answers[problem.id]?.trim() === problem.answer 
-                                            ? 'bg-green-900 border-green-600' 
-                                            : 'bg-red-900 border-red-600'
+                                            ? 'bg-green-900 border-green-600 answer-correct' 
+                                            : 'bg-red-900 border-red-600 answer-incorrect'
                                     } border-2`}>
                                         <div className="flex items-center gap-2 mb-2">
                                             <span className={`text-lg ${
@@ -506,7 +537,7 @@ const SoalBilanganDesimal = ({ onBack }) => {
                                     disabled={!allCurrentAnswered}
                                     className={`py-3 px-8 rounded-xl font-bold text-lg transition-all ${
                                         allCurrentAnswered 
-                                            ? 'bg-yellow-400 hover:bg-yellow-300 text-blue-900' 
+                                            ? 'bg-yellow-400 hover:bg-yellow-300 text-blue-900 check-button-animation' 
                                             : 'bg-gray-600 cursor-not-allowed text-gray-300'
                                     } border-2 border-yellow-500`}
                                 >
@@ -559,7 +590,7 @@ const SoalBilanganDesimal = ({ onBack }) => {
 
                 {/* Footer */}
                 <footer className="text-center mt-8 text-blue-300">
-                    <p>💫 Total {allProblems.length} Soal Bilangan Desimal • Selamat Belajar! 💫</p>
+                    <p>💫 Total 150 Soal Bilangan Desimal • Selamat Belajar! 💫</p>
                 </footer>
             </div>
         </div>

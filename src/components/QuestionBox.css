@@ -1,22 +1,24 @@
+/* src/components/SpaceMathTheme.css */
+
 /* =============================
    PERTAHANKAN LATAR ANGKASA — JANGAN HAPUS!
    ============================= */
 
 .space-math-container {
-  background: transparent !important;
+  background: #ffffff !important; /* 🔥 DIGANTI MENJADI PUTIH */
   margin: 0;
   padding: 0;
 }
 
 .space-math-content {
-  background: transparent !important;
+  background: transparent !important; /* Tetap transparan agar tidak double layer */
   min-height: 100vh;
   padding: 24px;
   box-sizing: border-box;
 }
 
 /* =============================
-   HEADER — BUAT JADI PUTIH SOLID DENGAN BORDER KUNING
+   HEADER — PUTIH SOLID + BORDER KUNING
    ============================= */
 
 .space-header {
@@ -106,20 +108,12 @@
   white-space: nowrap;
 }
 
-/* =============================
-   DIVIDER — GANTI JADI GARIS KUNING
-   ============================= */
-
 .divider {
   height: 2px;
   background: #FFD700 !important;
   margin: 24px 0 !important;
   border-radius: 1px;
 }
-
-/* =============================
-   GROUP INFO — BUAT JADI PUTIH SOLID
-   ============================= */
 
 .group-info {
   background: #ffffff !important;
@@ -151,10 +145,6 @@
   margin: 0 !important;
 }
 
-/* =============================
-   PROBLEMS GRID — KARTU SOAL PUTIH SOLID
-   ============================= */
-
 .problems-container {
   margin-bottom: 24px;
 }
@@ -166,12 +156,12 @@
 }
 
 .problem-card {
-  background: #ffffff !important;        /* ✅ Latar putih */
-  border: 3px solid #FFD700 !important;  /* Border kuning tebal */
+  background: #ffffff !important;
+  border: 3px solid #FFD700 !important;
   border-radius: 16px !important;
   padding: 24px !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12) !important;
-  color: #000000 !important;             /* Teks hitam */
+  color: #000000 !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
@@ -235,7 +225,6 @@
   box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25) !important;
 }
 
-/* Feedback hasil jawaban */
 .result-feedback {
   margin-top: 16px;
   padding: 14px !important;
@@ -297,10 +286,6 @@
   margin-top: 6px !important;
   line-height: 1.4;
 }
-
-/* =============================
-   NAVIGATION SECTION — BUAT JADI PUTIH SOLID
-   ============================= */
 
 .navigation-section {
   background: #ffffff !important;
@@ -395,10 +380,6 @@
   cursor: pointer !important;
   transition: all 0.2s ease !important;
 }
-
-/* =============================
-   FOOTER — BUAT JADI PUTIH SOLID
-   ============================= */
 
 .space-footer {
   background: #ffffff !important;

@@ -7,7 +7,7 @@ export default function Team({ onBack }) {
       name: 'Mia Agustina Timbadua',
       role: 'Pengembang & Materi',
       bio: 'Hai! Aku Miett, yang membuat semua materi dan interaksi di sini. Semoga kamu senang belajar bersama aku di antariksa! 🚀📚',
-      avatar: '/assets/images/miett.jpeg', // ← Foto Pengembang & Materi
+      avatar: '/assets/images/imoet.jpeg', // ← Foto Pengembang & Materi
     },
     {
   name: 'Elvis Aprilla',
